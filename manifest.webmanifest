@@ -1,0 +1,2 @@
+{ "name": "Pocket Bible", "short_name": "Pocket Bible", "description": "66 Bible books with animated pages, in German and English. Works without internet.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "categories": ["books"],
+  "icons": [ { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icons/full.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
