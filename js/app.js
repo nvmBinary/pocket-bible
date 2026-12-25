@@ -87,8 +87,8 @@ function wipe() { tx.forEach(e => Scene.free(e.tex)); tx.clear(); if (blank) Sce
 const dirtyAll = () => { tx.forEach(e => e.dirty = true); wake(); };
 let warmT; function warm() { clearTimeout(warmT); warmT = setTimeout(() => { if (flights.size || drag) return; for (const a of [front(c + 1), back(c), front(c - 1), back(c - 2)]) { const id = idOf(a); if (id && !tx.has(id)) { const e = face(a); if (e.plate) Scene.world(e.plate); warm(); return; } } }, 60); }
 // the cover as a picture, for the shelf and for the book itself
-function coverPic(b, w, cn = document.createElement('canvas')) { cn.width = Math.round(w); cn.height = Math.round(w * HC); Covers.draw(cn.getContext('2d'), cn.width, cn.height, b, NAMES[set.tr][b]); return cn; }
-function bind() { jacket = { tex: Scene.upload(jacket?.tex, coverPic(vol, Math.min(1000, CR.w * dpr))) }; const cn = document.createElement('canvas'); cn.width = cn.height = 4; const x = cn.getContext('2d'); x.fillStyle = th().board(Q()); x.fillRect(0, 0, 4, 4); lining = { tex: Scene.upload(lining?.tex, cn) }; }
+function coverPic(b, w, cn = document.createElement('canvas')) { cn.width = Math.round(w); cn.height = Math.round(w * HC); const nm = NAMES[set.tr][b], put = () => Covers.draw(cn.getContext('2d'), cn.width, cn.height, b, nm); put(); if (!Covers.ready(b)) Covers.load(b).then(put).catch(() => {}); return cn; }
+function bind() { jacket = { tex: Scene.upload(jacket?.tex, coverPic(vol, Math.min(1000, CR.w * dpr))) }; const cn = document.createElement('canvas'); cn.width = cn.height = 4; const x = cn.getContext('2d'); x.fillStyle = th().board(Q()); x.fillRect(0, 0, 4, 4); lining = { tex: Scene.upload(lining?.tex, cn) }; const v = vol; if (!Covers.ready(v)) Covers.load(v).then(() => { if (vol === v && !onShelf) { bind(); dirtyAll(); } }).catch(() => {}); }
 
 /* ---- turning: a soft, heavy sheet that comes to rest without swinging ---- */
 const K = 54, C = 14.7, bendK = .78, edge = []; for (let i = 0; i <= 100; i++) { const t = i / 100; let x = 0, z = 0; for (let s = 0; s < 30; s++) { const u = (s + .5) / 30, q = clamp(t * (1 + bendK) - bendK * (1 - u), 0, 1), f = Math.PI * q * q * (3 - 2 * q); x += Math.cos(f) / 30; z += Math.sin(f) / 30; } edge.push([x, z]); }
@@ -244,8 +244,8 @@ const rectOf = e => { const r = e.getBoundingClientRect(); return { x: r.left, y
 async function pick(b, key, scene) {
   if (busy) return; busy = true; audio(); rustle(.6); $('tip').hidden = true; setVolume(b, key); diveNext = scene || null; const t = onShelf ? tiles.get(b) : null, r = t && t.offsetParent ? rectOf(t) : null, seen = r && r.y > -r.w && r.y < vh; let f = null;
   if (!calm) { f = fly(seen ? r : small(), CR, seen ? 520 : 380); if (seen) t.style.visibility = 'hidden'; } $('shelf').classList.add('gone'); await new Promise(r => setTimeout(r, 30));
-  try { await Promise.all([load(b), fonts]); } catch { f?.el.remove(); if (t) t.style.visibility = ''; onShelf = true; shelfOpen(); busy = false; tip(L('fail')); return; }
-  pages(b); anchor = { k: c, b, i: find(b, pos.key) }; await f?.done; onShelf = false; $('shelf').hidden = true; if (t) t.style.visibility = ''; draw(); f && requestAnimationFrame(() => requestAnimationFrame(() => f.el.remove()));
+  try { await Promise.all([load(b), fonts, Covers.load(b).catch(() => {})]); } catch { f?.el.remove(); if (t) t.style.visibility = ''; onShelf = true; shelfOpen(); busy = false; tip(L('fail')); return; }
+  bind(); pages(b); anchor = { k: c, b, i: find(b, pos.key) }; await f?.done; onShelf = false; $('shelf').hidden = true; if (t) t.style.visibility = ''; draw(); f && requestAnimationFrame(() => requestAnimationFrame(() => f.el.remove()));
   reading = true; document.body.classList.add('reading'); updateBar(); rustle(1); bell([392, 523.3, 659.3], .7, 3); wake(); setTimeout(() => { if (reading) settle(); busy = false; if (reading && !dive.on && !diveNext && !scene && !store.get('hint5', 0)) { tip(L(spreadP ? 'hint2' : 'hint1'), '', null, 6500); store.set('hint5', 1); } }, calm ? 40 : 1250);
 }
 function shut_(then) { if (dive.on) leaveDive(); zoomPanel(false); $('tip').hidden = true; closePop(); setMarker(false); resetZoom(); if (flights.size) { flights.clear(); settle(); } reading = false; document.body.classList.remove('reading'); rustle(.8); onShut = then; wake(); }
