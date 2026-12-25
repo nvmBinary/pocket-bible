@@ -5,7 +5,7 @@
 <title>Pocket Bible</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="A bright, modern Bible for phone and computer: 66 books with animated pages, in German (Luther 1912) and English (World English Bible). Highlights, notes and bookmarks. Works without internet.">
+<meta name="description" content="A bright, modern Bible for phone and computer: 66 books with animated pages, in German and English. Highlights, notes and bookmarks. Works without internet.">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pocket Bible">
@@ -54,10 +54,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .ttl{display:flex;align-items:center;gap:4px}.ttl h1{flex:1;font:800 clamp(32px,9.4vw,56px)/1 var(--big);letter-spacing:-.025em;text-wrap:balance}
 .ttl button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--soft)}.ttl button+button{margin-left:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px}
-.two button{min-height:52px;border-radius:13px;font:700 16px/1.15 var(--big);color:var(--mut);padding:6px 8px}.two small{display:block;font:400 14px/1.2 var(--ui);margin-top:1px}
+.two button{min-height:48px;border-radius:13px;font:700 18px/1.15 var(--big);color:var(--mut);padding:6px 8px}.two small{display:block;font:400 14px/1.2 var(--ui);margin-top:1px}
 .two [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0f172a1a,0 4px 12px #0f172a14}
-.find{position:relative}.find svg{position:absolute;left:15px;top:13px;color:var(--mut);pointer-events:none}
-.find input{width:100%;height:50px;border-radius:16px;border:0;background:var(--soft);padding:0 16px 0 48px;font-size:17px}.find input::placeholder{color:var(--mut);opacity:1}
+.find{position:relative}.find svg{position:absolute;left:15px;top:16px;color:var(--mut);pointer-events:none}
+.find input{width:100%;height:56px;border-radius:16px;border:0;background:var(--soft);padding:0 16px 0 48px;font-size:17px}.find input::placeholder{color:var(--mut);opacity:1}
 #pins{display:grid;gap:12px}
 #pins button{position:relative;overflow:hidden;border-radius:22px;text-align:left;color:#fff;transition:transform .25s cubic-bezier(.2,.8,.3,1)}#pins button:active{transform:scale(.98)}
 #pins .feat{height:clamp(172px,50vw,250px)}#pins .feat canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -142,7 +142,7 @@ body.diving #tip{bottom:auto;top:20px}
 <canvas id="gl" aria-hidden="true"></canvas>
 <main id="shelf"><div id="head" class="wrap">
 <div class="ttl"><h1 id="st"></h1><button id="sscenes"><svg class="i"><path d="M12 3.2 14.4 9l6.2.5-4.7 4.1 1.4 6.1-5.3-3.3-5.3 3.3 1.4-6.1L3.4 9.5 9.6 9z"/></svg></button><button id="snotes"><svg class="i"><path d="M6 4h12a2 2 0 0 1 2 2v8l-6 6H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM14 20v-4a2 2 0 0 1 2-2h4M8 9h8M8 13h3"/></svg></button></div>
-<div class="two" id="bibles" role="group"><button data-tr="de">Luther 1912<small>Deutsch</small></button><button data-tr="en">World English Bible<small>English</small></button></div>
+<div class="two" id="bibles" role="group"><button data-tr="de" lang="de">Deutsch</button><button data-tr="en" lang="en">English</button></div>
 <div class="find"><svg class="i"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="go"></div>
 <div id="pins"></div></div>
 <div id="hits" class="wrap" hidden></div><div id="chips"></div><div id="rows" class="wrap"></div></main>
