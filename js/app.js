@@ -338,10 +338,10 @@ const PHONE = window.Phone || null;
 const backup = () => JSON.stringify({ app: 'pocket-bible', v: 1, marks: marks.filter(m => m.t).map(({ anim, ...m }) => m), ribbons, places, last: lastVol, found: [...found] });
 function restore(text) {
   let d; try { d = JSON.parse(text); } catch {} if (d?.app !== 'pocket-bible' || !Array.isArray(d.marks)) { tip(L('bkBad')); return; }
-  const num = v => Number.isFinite(v), okB = b => Number.isInteger(b) && b >= 0 && b < 66, same = (x, m) => x.tr === m.tr && x.b === m.b && x.a === m.a && x.z === m.z && x.note === m.note; let n = 0, id = Date.now();
-  for (const m of d.marks) { if (!m || !NAMES[m.tr] || !okB(m.b) || !num(m.a) || !num(m.z) || !(m.color === 'pen' || PENS[m.color])) continue; const q = { id: id++, tr: m.tr, b: m.b, a: m.a, z: m.z, color: m.color, note: String(m.note || '').slice(0, 20000), t: num(m.t) && m.t ? m.t : id }; if (marks.some(x => same(x, q))) continue; marks.push(q); n++; }
-  for (const [k, r] of Object.entries(d.ribbons || {})) if (/^(de|en)\/\d+$/.test(k) && !ribbons[k] && r && NAMES[r.tr] && okB(r.b) && num(r.key)) ribbons[k] = { tr: r.tr, b: r.b, key: r.key };
-  for (const [b, k] of Object.entries(d.places || {})) if (okB(+b) && num(k) && !places[b]) places[b] = k; if (lastVol === null && okB(d.last)) lastVol = d.last; for (const f of d.found || []) if (Worlds.by(f)) found.add(f);
+  const num = v => Number.isFinite(v), okB = b => Number.isInteger(b) && b >= 0 && b < 66, okT = t => t === 'de' || t === 'en', same = (x, m) => x.tr === m.tr && x.b === m.b && x.a === m.a && x.z === m.z && x.note === m.note; let n = 0, id = Date.now();
+  for (const m of d.marks.slice(0, 20000)) { if (!m || !okT(m.tr) || !okB(m.b) || !num(m.a) || !num(m.z) || !(m.color === 'pen' || Object.hasOwn(PENS, m.color))) continue; const q = { id: id++, tr: m.tr, b: m.b, a: m.a, z: m.z, color: m.color, note: String(m.note || '').slice(0, 20000), t: num(m.t) && m.t ? m.t : id }; if (marks.some(x => same(x, q))) continue; marks.push(q); n++; }
+  for (const [k, r] of Object.entries(d.ribbons || {})) if (/^(de|en)\/\d+$/.test(k) && !ribbons[k] && r && okT(r.tr) && okB(r.b) && num(r.key)) ribbons[k] = { tr: r.tr, b: r.b, key: r.key };
+  for (const [b, k] of Object.entries(d.places || {})) if (okB(+b) && num(k) && !places[b]) places[b] = k; if (lastVol === null && okB(d.last)) lastVol = d.last; for (const f of Array.isArray(d.found) ? d.found : []) if (Worlds.by(f)) found.add(f);
   saveMarks(); store.set('ribbons', ribbons); store.set('places', places); store.set('last', lastVol); store.set('found', [...found]); ribbon = ribbons[`${set.tr}/${vol}`] || null; dirtyAll(); if (onShelf) shelf(); notesPanel(true); tip(L('bkNew')(n));
 }
 window.__load = restore; window.__saved = () => tip(L('bkSaved'));
